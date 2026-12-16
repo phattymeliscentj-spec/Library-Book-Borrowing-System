@@ -7,6 +7,7 @@ public class librarySystem {
         boolean[] isAvailable = new boolean[maxBooks];
         String[] borrowers = new String[maxBooks];
         int bookCount = 0;
+        int borrowedBooks = 0;
         int availableBooks = 0;
 
         String[] initialIds = {
@@ -39,6 +40,8 @@ public class librarySystem {
             borrowers[bookCount] = initialBorrowers[i];
             if (initialAvailability[i]){
                 availableBooks++;
+            }else{
+                borrowedBooks++;
             }
             bookCount++;
         }
@@ -55,7 +58,7 @@ public class librarySystem {
         while (true) {
             int choice = JOptionPane.showOptionDialog(
                     null,
-                    "Library Book Borrowing System\nBooks stored: " + availableBooks + " / " + maxBooks,
+                    "Library Book Borrowing System\nBooks stored: " + bookCount + " | Available: " + availableBooks + " | Borrowed books: " + borrowedBooks + " Total books: " + maxBooks,
                     "Ligaya's Library Menu",
                     JOptionPane.DEFAULT_OPTION,
                     JOptionPane.PLAIN_MESSAGE,
@@ -114,6 +117,7 @@ public class librarySystem {
                     isAvailable[bookCount] = true;
                     borrowers[bookCount] = "";
                     bookCount++;
+                    availableBooks++;
 
                     JOptionPane.showMessageDialog(null, "Book added successfully!\nID: " + id + "\nTitle: " + title);
                     break;
@@ -151,7 +155,7 @@ public class librarySystem {
                         break;
                     }
 
-                    String borrowId = JOptionPane.showInputDialog(null, "Enter Book ID to borrow (e.g., B101):");
+                    String borrowId = JOptionPane.showInputDialog(null, "Enter Book ID to borrow (e.g., B001):");
                     if (borrowId == null) break;
                     borrowId = borrowId.trim();
 
@@ -184,6 +188,7 @@ public class librarySystem {
                         isAvailable[foundBorrowIndex] = false;
                         borrowers[foundBorrowIndex] = borrowerName;
                         availableBooks--;
+                        borrowedBooks++;
 
                         String[] confirmButtons = {"OK"};
                         JOptionPane.showOptionDialog(
@@ -238,6 +243,8 @@ public class librarySystem {
                             isAvailable[foundReturnIndex] = true;
                             borrowers[foundReturnIndex] = "";
                             availableBooks++;
+                            bookCount++;
+                            borrowedBooks--;
                             JOptionPane.showMessageDialog(null, "Book returned! It is now available.");
                         }
                     }
