@@ -1,7 +1,7 @@
 import javax.swing.JOptionPane;
 public class librarySystem {
     public static void main (String[] args){
-        int maxBooks = 20;
+        int maxBooks = 30;
         String[] bookIds = new String[maxBooks];
         String[] bookTitles = new String[maxBooks];
         boolean[] isAvailable = new boolean[maxBooks];
