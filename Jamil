@@ -210,7 +210,7 @@ public class librarySystem {
                         break;
                     }
 
-                    String returnId = JOptionPane.showInputDialog(null, "Enter Book ID to return (e.g., B102):");
+                    String returnId = JOptionPane.showInputDialog(null, "Enter Book ID to return (e.g., B012):");
                     if (returnId == null) break;
                     returnId = returnId.trim();
 
@@ -243,7 +243,6 @@ public class librarySystem {
                             isAvailable[foundReturnIndex] = true;
                             borrowers[foundReturnIndex] = "";
                             availableBooks++;
-                            bookCount++;
                             borrowedBooks--;
                             JOptionPane.showMessageDialog(null, "Book returned! It is now available.");
                         }
